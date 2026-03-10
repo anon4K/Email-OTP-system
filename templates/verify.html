@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Verify Email{% endblock %}
+
+{% block content %}
+    <h1>✉️ Verify Email</h1>
+    <p class="subtitle">Enter the code sent to your email</p>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if otp_code %}
+        <div class="otp-display">
+            <p style="color: #666; margin-bottom: 5px;">Your verification code:</p>
+            <div class="otp-code">{{ otp_code }}</div>
+            <p class="otp-note">
+                (In production, this would be sent to your email)
+            </p>
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            {{ form.email.label_tag }}
+            {{ form.email }}
+            {{ form.email.errors }}
+        </div>
+
+        <div class="form-group">
+            {{ form.code.label_tag }}
+            {{ form.code }}
+            {{ form.code.errors }}
+        </div>
+
+        {{ form.non_field_errors }}
+
+        <button type="submit">Verify Email</button>
+    </form>
+
+    <div class="link">
+        <a href="{% url 'resend_page' %}">Didn't receive code? Resend</a>
+    </div>
+
+    <div class="link">
+        <a href="{% url 'register_page' %}">← Back to Sign Up</a>
+    </div>
+{% endblock %}
